@@ -31,6 +31,7 @@ export class EditProjectsComponent implements OnInit {
   imageFiles: File[] = [];
   interfaceImageFile: File | null = null;
   proposalFile: File | null = null;
+  SalesFile: File | null = null;
 
   uploadedFiles: any[] = [];
   imgs: any[] = []
@@ -148,8 +149,12 @@ export class EditProjectsComponent implements OnInit {
 
     if (this.interfaceImageFile instanceof File) {
       formData.append('interfaceImageFile', this.interfaceImageFile);
-
     }
+
+    if (this.SalesFile instanceof File) {
+      formData.append('salesLicensePath', this.SalesFile);
+    }
+
     if (this.proposalFile instanceof File) {
       formData.append('proposalFile', this.proposalFile);
     }
@@ -255,6 +260,12 @@ export class EditProjectsComponent implements OnInit {
   onInterfaceImageChange(e: Event) {
     const input = e.target as HTMLInputElement;
     this.interfaceImageFile = input.files?.[0] ?? null;
+  }
+  onSalesFileChange(e: Event) {
+    const input = e.target as HTMLInputElement;
+    this.SalesFile = input.files?.[0] ?? null;
+    console.log(this.SalesFile);
+    
   }
 
   onProposalFileChange(e: Event) {
