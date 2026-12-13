@@ -1,131 +1,89 @@
-<div class="layout">
+<div class="shell" [class.is-mobile-open]="mobileOpen">
 
-    <aside class="sidebar d-flex flex-column justify-content-between">
-        <div>
-
-            <div class="brand">
-                <span class="dot"></span>
-                <h3>لوحة التحكم</h3>
-            </div>
-
-            <nav>
-
-                <!-- PROJECTS -->
-                <div class="menu-group mt-4" routerLink="./hello">
-                    <button class="menu-btn">
-                        <span>
-                            <i class="far fa-home"></i>
-                            الرئيسية
-                        </span>
-                    </button>
-
-                </div>
-
-                <div class="menu-group">
-                    <button class="menu-btn" (click)="toggle('projects')">
-                        <span>
-                            <i class="pi pi-briefcase"></i>
-                            المشاريع
-                        </span>
-                        <i class="pi pi-chevron-down" [class.rotate]="openMenu === 'projects'"></i>
-                    </button>
-
-                    <div class="submenu" [class.open]="openMenu === 'projects'">
-                        <a routerLink="./show_projects">عرض المشاريع</a>
-                        <a routerLink="./add_project">إضافة مشروع</a>
-                    </div>
-                </div>
-
-                <!-- project type -->
-
-
-                <div class="menu-group" routerLink="./project_status">
-                    <button class="menu-btn">
-                        <span>
-                            <i class="fa-solid fa-chart-pie"></i>
-                            حالة المشاريع
-                        </span>
-                    </button>
-
-                </div>
-
-                <div class="menu-group" routerLink="./project_type">
-                    <button class="menu-btn">
-                        <span>
-                            <i class="fa-solid fa-list"></i>
-                            نوع المشاريع
-                        </span>
-                    </button>
-
-                </div>
-
-                <!-- SERVICES -->
-                <div class="menu-group">
-                    <button class="menu-btn" (click)="toggle('services')">
-                        <span>
-                            <i class="pi pi-th-large"></i>
-                            الخدمات
-                        </span>
-                        <i class="pi pi-chevron-down" [class.rotate]="openMenu === 'services'"></i>
-                    </button>
-
-                    <div class="submenu" [class.open]="openMenu === 'services'">
-                        <a routerLink="./show_services">عرض الخدمات</a>
-                        <a routerLink="./add_service">إضافة خدمة</a>
-                    </div>
-                </div>
-
-                <!-- NEWS -->
-                <div class="menu-group">
-                    <button class="menu-btn" (click)="toggle('news')">
-                        <span>
-                            <i class="pi pi-megaphone"></i>
-                            الأخبار
-                        </span>
-                        <i class="pi pi-chevron-down" [class.rotate]="openMenu === 'news'"></i>
-                    </button>
-
-                    <div class="submenu" [class.open]="openMenu === 'news'">
-                        <a routerLink="./show_news">عرض الأخبار</a>
-                        <a routerLink="./add_new">إضافة خبر</a>
-                    </div>
-
-                </div>
-
-                <div class="menu-group mt-4" routerLink="./partner">
-                    <button class="menu-btn">
-                        <span>
-                           <i class="fa-solid fa-handshake-angle"></i>
-                            شركاء النجاح
-                        </span>
-                    </button>
-
-                </div>
-
-            </nav>
-        </div>
-
-        <div class="logout  text-black mb-5">
-            <button class=" mx-auto" (click)="logout()">
-                <span>تسجيل الخروج</span>
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            </button>
-        </div>
-    </aside>
-
-    <div class="main">
-        <header class="topbar">
-            <div class="actions">
-                <img src="assets/Asset 2صورة2.png" width="40" alt="">
-            </div>
-            <span class="title">Dashboard</span>
-
-        </header>
-
-        <section class="content">
-            <app-loader></app-loader>
-            <router-outlet></router-outlet>
-        </section>
-
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" aria-label="القائمة الرئيسية">
+    <div class="sb-brand">
+      <img class="sb-logo" src="assets/logo-white.png" alt="">
+      <div class="sb-brand-text">
+        <strong>مدائن العقارية</strong>
+        <span>لوحة الإدارة</span>
+      </div>
     </div>
+
+    <nav class="sb-nav">
+      @for (group of nav; track $index) {
+        <div class="sb-group">
+          @if (group.label) { <div class="sb-group-label">{{ group.label }}</div> }
+
+          @for (item of group.items; track item.key) {
+            @if (item.children) {
+              <button type="button" class="sb-item" [class.is-active]="isActive(item)"
+                [attr.aria-expanded]="openMenu === item.key" (click)="toggle(item.key)">
+                <i class="sb-icon {{ item.icon }}"></i>
+                <span class="sb-text">{{ item.label }}</span>
+                <i class="pi pi-chevron-down sb-chev" [class.is-open]="openMenu === item.key"></i>
+              </button>
+              <div class="sb-sub" [class.is-open]="openMenu === item.key">
+                <div class="sb-sub-inner">
+                  @for (child of item.children; track child.link) {
+                    <a [routerLink]="child.link" routerLinkActive="is-active">{{ child.label }}</a>
+                  }
+                </div>
+              </div>
+            } @else {
+              <a class="sb-item" [routerLink]="item.link" [class.is-active]="isActive(item)">
+                <i class="sb-icon {{ item.icon }}"></i>
+                <span class="sb-text">{{ item.label }}</span>
+              </a>
+            }
+          }
+        </div>
+      }
+    </nav>
+
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-avatar">م</div>
+        <div class="sb-user-text">
+          <strong>مدير النظام</strong>
+          <span>admin</span>
+        </div>
+        <button type="button" class="sb-logout" (click)="logout()" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+          <i class="pi pi-sign-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sb-backdrop" (click)="closeMobile()"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-start">
+        <button type="button" class="ds-btn ds-btn--ghost ds-btn--icon tb-menu" (click)="mobileOpen = true" aria-label="فتح القائمة">
+          <i class="pi pi-bars"></i>
+        </button>
+        <div class="tb-title">
+          @if (pageSection) {
+            <span class="tb-section">{{ pageSection }}</span>
+            <i class="pi pi-angle-left tb-sep"></i>
+          }
+          <span class="tb-page">{{ pageTitle }}</span>
+        </div>
+      </div>
+
+      <div class="tb-end">
+        <span class="tb-date"><i class="pi pi-calendar"></i> {{ today }}</span>
+        <a class="ds-btn ds-btn--sm ds-btn--soft" routerLink="./add_new">
+          <i class="pi pi-plus"></i> خبر جديد
+        </a>
+      </div>
+    </header>
+
+    <main class="content">
+      <app-loader></app-loader>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
 </div>

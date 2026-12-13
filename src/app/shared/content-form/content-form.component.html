@@ -1,0 +1,128 @@
+<form class="ds-form ds-form-layout" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+  <!-- ============ MAIN: bilingual content ============ -->
+  <div class="ds-form-stack">
+    <section class="ds-card">
+      <div class="ds-card__head ds-card__head--plain">
+        <div>
+          <h2 class="ds-card__title">محتوى {{ noun }}</h2>
+          <p class="ds-card__sub">اكتب العنوان والوصف باللغتين — يظهر كل منهما في نسخة الموقع المقابلة.</p>
+        </div>
+      </div>
+
+      <div class="ds-tabs cf-tabs" role="tablist">
+        <button type="button" role="tab" class="ds-tab" [class.is-active]="lang === 'ar'"
+          [attr.aria-selected]="lang === 'ar'" (click)="lang = 'ar'">
+          <span class="ds-tab__flag">AR</span> العربية
+          @if (tabHasError('ar')) { <span class="ds-tab__alert" title="يوجد أخطاء"></span> }
+          @else if (tabComplete('ar')) { <i class="pi pi-check-circle cf-ok"></i> }
+        </button>
+        <button type="button" role="tab" class="ds-tab" [class.is-active]="lang === 'en'"
+          [attr.aria-selected]="lang === 'en'" (click)="lang = 'en'">
+          <span class="ds-tab__flag">EN</span> English
+          @if (tabHasError('en')) { <span class="ds-tab__alert" title="يوجد أخطاء"></span> }
+          @else if (tabComplete('en')) { <i class="pi pi-check-circle cf-ok"></i> }
+        </button>
+      </div>
+
+      <!-- Arabic -->
+      <div class="ds-card__body cf-pane" [hidden]="lang !== 'ar'">
+        <div class="ds-field">
+          <label class="ds-label" for="arTitle">
+            العنوان <span class="req">*</span>
+            <span class="ds-label__aside num" [class.over]="len(c.arTitle) > titleMax">{{ len(c.arTitle) }}/{{ titleMax }}</span>
+          </label>
+          <input id="arTitle" class="ds-input" type="text" formControlName="arTitle" autocomplete="off"
+            [placeholder]="'عنوان ' + noun + ' بالعربية'">
+          <app-field-error [control]="c.arTitle" />
+        </div>
+
+        <div class="ds-field">
+          <label class="ds-label" for="arDescription">
+            الوصف <span class="req">*</span>
+            <span class="ds-label__aside num" [class.over]="len(c.arDescription) > descMax">{{ len(c.arDescription) }}/{{ descMax }}</span>
+          </label>
+          <textarea id="arDescription" class="ds-input" rows="7" formControlName="arDescription"
+            placeholder="اكتب وصفاً واضحاً ومختصراً"></textarea>
+          <app-field-error [control]="c.arDescription" />
+        </div>
+      </div>
+
+      <!-- English -->
+      <div class="ds-card__body cf-pane" [hidden]="lang !== 'en'">
+        <div class="ds-field">
+          <label class="ds-label" for="enTitle">
+            العنوان بالإنجليزية <span class="req">*</span>
+            <span class="ds-label__aside num" [class.over]="len(c.enTitle) > titleMax">{{ len(c.enTitle) }}/{{ titleMax }}</span>
+          </label>
+          <input id="enTitle" class="ds-input ltr" dir="ltr" type="text" formControlName="enTitle" autocomplete="off"
+            placeholder="Title in English">
+          <app-field-error [control]="c.enTitle" />
+        </div>
+
+        <div class="ds-field">
+          <label class="ds-label" for="enDescription">
+            الوصف بالإنجليزية <span class="req">*</span>
+            <span class="ds-label__aside num" [class.over]="len(c.enDescription) > descMax">{{ len(c.enDescription) }}/{{ descMax }}</span>
+          </label>
+          <textarea id="enDescription" class="ds-input ltr" dir="ltr" rows="7" formControlName="enDescription"
+            placeholder="Write a short, clear description"></textarea>
+          <app-field-error [control]="c.enDescription" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ASIDE: publish + media ============ -->
+  <aside class="ds-form-layout__aside">
+    <section class="ds-card">
+      <div class="ds-card__head">
+        <h2 class="ds-card__title"><i class="pi pi-send cf-head-ic"></i> {{ mode === 'create' ? 'النشر' : 'الحفظ' }}</h2>
+        @if (mode === 'edit') {
+          <span class="ds-badge ds-badge--dot" [class.ds-badge--warning]="isDirty" [class.ds-badge--success]="!isDirty">
+            {{ isDirty ? 'غير محفوظ' : 'محفوظ' }}
+          </span>
+        }
+      </div>
+      <div class="ds-card__body cf-publish">
+        @if (withDate) {
+          <div class="ds-field">
+            <label class="ds-label" for="date">تاريخ النشر <span class="req">*</span></label>
+            <input id="date" class="ds-input" type="date" formControlName="date">
+            <app-field-error [control]="c.date" />
+          </div>
+        }
+
+        <ul class="cf-checklist">
+          <li [class.done]="tabComplete('ar')"><i class="pi" [class.pi-check-circle]="tabComplete('ar')" [class.pi-circle]="!tabComplete('ar')"></i> المحتوى العربي</li>
+          <li [class.done]="tabComplete('en')"><i class="pi" [class.pi-check-circle]="tabComplete('en')" [class.pi-circle]="!tabComplete('en')"></i> المحتوى الإنجليزي</li>
+          <li [class.done]="hasAnyMedia"><i class="pi" [class.pi-check-circle]="hasAnyMedia" [class.pi-circle]="!hasAnyMedia"></i> صورة أو فيديو</li>
+        </ul>
+      </div>
+      <div class="ds-card__foot cf-actions">
+        <button type="submit" class="ds-btn ds-btn--primary ds-btn--block" [disabled]="saving">
+          @if (saving) { <i class="pi pi-spin pi-spinner"></i> جارٍ الحفظ… }
+          @else { <i class="pi pi-check"></i> {{ mode === 'create' ? 'نشر ' + noun : 'حفظ التعديلات' }} }
+        </button>
+        <div class="cf-actions-row">
+          <a class="ds-btn ds-btn--ghost ds-btn--sm" [routerLink]="cancelLink">إلغاء</a>
+          <span class="cf-shortcut"><span class="ds-kbd">Ctrl</span> + <span class="ds-kbd">S</span> للحفظ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-card">
+      <div class="ds-card__head">
+        <h2 class="ds-card__title"><i class="pi pi-images cf-head-ic"></i> الوسائط <span class="req">*</span></h2>
+        <span class="ds-card__sub">صورة أو فيديو واحد</span>
+      </div>
+      <div class="ds-card__body">
+        <app-media-picker
+          [existingImage]="existingImage"
+          [existingVideo]="existingVideo"
+          [showRequired]="mediaMissing"
+          (selectionChange)="onMedia($event)" />
+      </div>
+    </section>
+  </aside>
+</form>

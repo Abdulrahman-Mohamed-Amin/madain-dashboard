@@ -1,26 +1,39 @@
 import { Injectable } from '@angular/core';
 import { Notyf } from 'notyf';
-import { timer } from 'rxjs';
 import Swal from 'sweetalert2';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AlertsService {
+  private notyf?: Notyf;
 
+  private get toast(): Notyf {
+    this.notyf ??= new Notyf({
+      duration: 3200,
+      position: { x: 'left', y: 'top' },
+      ripple: false,
+      dismissible: true,
+      types: [
+        { type: 'success', background: '#0E7A50', icon: { className: 'pi pi-check-circle', tagName: 'i', color: '#fff' } },
+        { type: 'error', background: '#B3281D', icon: { className: 'pi pi-exclamation-circle', tagName: 'i', color: '#fff' } },
+      ],
+    });
+    return this.notyf;
+  }
 
-  constructor() { }
-
-  deleteConfirm(option:{title:string , text:string }): Promise<boolean> {
+  deleteConfirm(option: { title: string, text: string }): Promise<boolean> {
     return Swal.fire({
       title: option.title,
       text: option.text,
-      icon: "warning" ,
+      icon: 'warning',
+      iconColor: '#CE8F64',
       showCancelButton: true,
       cancelButtonText: 'إلغاء',
-      confirmButtonText: 'نعم، متأكد',
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#777',
+      confirmButtonText: 'نعم، احذف',
+      confirmButtonColor: '#B3281D',
+      reverseButtons: true,
+      focusCancel: true,
     }).then(res => res.isConfirmed);
   }
 
@@ -28,19 +41,17 @@ export class AlertsService {
     return Swal.fire({
       title: msg,
       icon: 'success',
-      timer: 1200
+      iconColor: '#16A06A',
+      timer: 1200,
+      showConfirmButton: false,
     });
   }
 
   toaster(msg: string, choice: string) {
-
-    const notyf = new Notyf({ duration: 3000, position: { x: 'left', y: 'top' } , ripple:true , dismissible: true});
-
-    if (choice == "success") {
-      notyf.success(msg);
-    }else{
-      notyf.error(msg);
+    if (choice === 'success') {
+      this.toast.success(msg);
+    } else {
+      this.toast.error(msg);
     }
-
   }
 }

@@ -30,31 +30,31 @@ export const routes: Routes = [
     {
         path: "dashboard", component: DashComponent, canActivate: [authGuard], children: [
             { path: '', redirectTo: "hello", pathMatch: "full" },
-            { path: 'hello', component: HelloComponent },
-            { path: 'add_project', component: AddProjectsComponent },
-            { path: 'show_projects', component: ShowProjectsComponent },
-            { path: 'edit_project/:id', component: EditProjectsComponent },
-            { path: 'project_detils/:id', component: ProjectdetilsComponent },
+            { path: 'hello', component: HelloComponent, data: { title: 'الرئيسية' } },
+            { path: 'add_project', component: AddProjectsComponent, data: { title: 'إضافة مشروع', section: 'المشاريع' } },
+            { path: 'show_projects', component: ShowProjectsComponent, data: { title: 'المشاريع' } },
+            { path: 'edit_project/:id', component: EditProjectsComponent, data: { title: 'تعديل مشروع', section: 'المشاريع' } },
+            { path: 'project_detils/:id', component: ProjectdetilsComponent, data: { title: 'تفاصيل المشروع', section: 'المشاريع' } },
 
-            { path: 'add_service', component: AddServiceComponent },
-            { path: 'show_services', component: ShowServicesComponent },
-            { path: 'edit_service/:id', component: EditServiceComponent },
+            { path: 'add_service', component: AddServiceComponent, data: { title: 'إضافة خدمة', section: 'الخدمات' } },
+            { path: 'show_services', component: ShowServicesComponent, data: { title: 'الخدمات' } },
+            { path: 'edit_service/:id', component: EditServiceComponent, data: { title: 'تعديل خدمة', section: 'الخدمات' } },
 
-            { path: 'add_new', component: AddNewComponent },
-            { path: 'show_news', component: ShowNewsComponent },
-            { path: 'edit_new/:id', component: EditNewComponent },
+            { path: 'add_new', component: AddNewComponent, data: { title: 'إضافة خبر', section: 'الأخبار' } },
+            { path: 'show_news', component: ShowNewsComponent, data: { title: 'الأخبار' } },
+            { path: 'edit_new/:id', component: EditNewComponent, data: { title: 'تعديل خبر', section: 'الأخبار' } },
 
-            { path: 'project_type', component: ProjectTypeComponent },
-            { path: 'project_status', component: ProjectStatusComponent },
+            { path: 'project_type', component: ProjectTypeComponent, data: { title: 'أنواع المشاريع' } },
+            { path: 'project_status', component: ProjectStatusComponent, data: { title: 'حالات المشاريع' } },
 
-            { path: 'add_build/:id', component: AddBuildingComponent },
-            { path: 'edit_build/:id', component: EditBuildingComponent },
-            { path: 'show_buildings', component: ShowBuildingsComponent },
+            { path: 'add_build/:id', component: AddBuildingComponent, data: { title: 'إضافة مبنى', section: 'المشاريع' } },
+            { path: 'edit_build/:id', component: EditBuildingComponent, data: { title: 'تعديل مبنى', section: 'المشاريع' } },
+            { path: 'show_buildings', component: ShowBuildingsComponent, data: { title: 'المباني', section: 'المشاريع' } },
 
-            { path: 'add_unit/:id', component: AddUnitComponent },
-            { path:'edit_unit/:unitId/:buildingId', component: EditUnitComponent},
+            { path: 'add_unit/:id', component: AddUnitComponent, data: { title: 'إضافة وحدة', section: 'المشاريع' } },
+            { path:'edit_unit/:unitId/:buildingId', component: EditUnitComponent, data: { title: 'تعديل وحدة', section: 'المشاريع' } },
 
-            { path:'partner', component: PartnerComponent}
+            { path:'partner', component: PartnerComponent, data: { title: 'شركاء النجاح' } }
 
 
         ]

@@ -1,45 +1,22 @@
-<div class="container-fluid pt-4 position-relative">
-    <div class="d-flex justify-content-between align-items-center">
-        <div class="crumbs">لوحة التحكم <span>›</span> عرض الاخبار</div>
-        <button class="main_button_outline" routerLink="/dashboard/add_new"><i class="fas fa-plus"></i> اضافة خبر</button>
-    </div>
-    <div class="row gy-4">
+<div class="ds-page">
+  <app-page-header
+    title="الأخبار"
+    subtitle="آخر الأخبار والإعلانات المنشورة، الأحدث أولاً."
+    icon="pi pi-megaphone"
+    tone="news"
+    countTone="violet"
+    [count]="loading ? null : items.length">
+    <a class="ds-btn ds-btn--primary" routerLink="/dashboard/add_new"><i class="pi pi-plus"></i> إضافة خبر</a>
+  </app-page-header>
 
-
-        <div class="col-3">
-            <div class="add box"
-                routerLink="/dashboard/add_new">
-                <div class="header">
-                    <h3>اضافة خبر</h3>
-                </div>
-                <div class="main">
-                    <i class="pi pi-plus"></i>
-                    <p>اضافة خبر</p>
-                </div>
-            </div>
-        </div>
-
-        @for(new of news ; track $index){
-        <div class="col-3">
-            <div class="project box">
-                <div class="header d-flex justify-content-between align-items-center">
-                    <h3>{{new.arTitle}}</h3>
-                    <span>{{new.date}}</span>
-                </div>
-                <div class="text main">
-                    <div class="actions d-flex gap-2 justify-content-center my-2">
-
-                        <button class="btn-action delete" (click)="delete(new.id , $index )">
-                            <span class="dot">🗑</span> حذف
-                        </button>
-                        <button class="btn-action edit" [routerLink]="['/dashboard/edit_new' ,new.id]"> <span class="dot">✎</span>تعديل</button>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        }
-
-
-    </div>
+  <app-content-list
+    noun="خبر"
+    plural="أخبار"
+    icon="pi pi-megaphone"
+    tone="news"
+    addLink="/dashboard/add_new"
+    editBase="/dashboard/edit_new"
+    [items]="items"
+    [loading]="loading"
+    (remove)="remove($event)" />
 </div>

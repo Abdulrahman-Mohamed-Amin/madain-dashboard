@@ -1,0 +1,75 @@
+/* ==========================================================================
+   VENDOR — SweetAlert2, Notyf, PrimeNG tuned to the design system
+   ========================================================================== */
+
+/* SweetAlert2 */
+.swal2-popup {
+  font-family: var(--font-sans) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: var(--space-6) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.swal2-icon { transform: scale(.72); margin: 4px auto 0 !important; }
+.swal2-title {
+  font-size: var(--text-lg) !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--color-text) !important;
+  padding-top: 4px !important;
+}
+.swal2-html-container {
+  font-size: var(--text-sm) !important;
+  color: var(--color-text-2) !important;
+}
+.swal2-actions { gap: var(--space-2); }
+.swal2-styled {
+  height: 40px;
+  padding: 0 var(--space-5) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: var(--weight-medium) !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+.swal2-styled.swal2-cancel {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border-strong) !important;
+}
+.swal2-container.swal2-backdrop-show { background: rgba(2, 28, 34, .42) !important; }
+
+/* Notyf */
+.notyf__toast {
+  font-family: var(--font-sans);
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 0 14px !important;
+}
+.notyf__wrapper { padding: 12px 0 !important; }
+.notyf__message { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+/* PrimeNG file upload */
+.p-fileupload .p-fileupload-buttonbar {
+  padding: 8px;
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.p-fileupload .p-fileupload-content {
+  border-color: var(--color-border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.p-fileupload .p-fileupload-buttonbar .p-button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 7px 12px;
+  margin: 0 4px;
+  box-shadow: none;
+  font-family: var(--font-sans);
+}
+.p-fileupload .p-fileupload-buttonbar .p-button:first-child {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}

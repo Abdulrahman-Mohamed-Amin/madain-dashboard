@@ -1,0 +1,82 @@
+<div class="mp">
+
+  <div class="ds-segment ds-segment--block" role="tablist" aria-label="نوع الوسائط">
+    <button type="button" role="tab" [class.is-active]="kind === 'image'" [attr.aria-selected]="kind === 'image'"
+      (click)="setKind('image')">
+      <i class="pi pi-image"></i> صورة
+    </button>
+    <button type="button" role="tab" [class.is-active]="kind === 'video'" [attr.aria-selected]="kind === 'video'"
+      (click)="setKind('video')">
+      <i class="pi pi-video"></i> فيديو
+    </button>
+  </div>
+
+  @if (file && previewUrl) {
+    <div class="mp-preview">
+      <div class="mp-frame">
+        @if (kind === 'image') {
+          <img [src]="previewUrl" alt="معاينة الصورة">
+        } @else {
+          <video [src]="previewUrl" controls preload="metadata"></video>
+        }
+        <span class="ds-badge ds-badge--success mp-tag"><i class="pi pi-arrow-up"></i> جديد</span>
+      </div>
+      <div class="mp-bar">
+        <div class="mp-file">
+          <span class="ds-tile ds-tile--sm" [class.ds-tile--projects]="kind === 'image'" [class.ds-tile--news]="kind === 'video'">
+            <i class="pi" [class.pi-image]="kind === 'image'" [class.pi-video]="kind === 'video'"></i>
+          </span>
+          <div class="mp-file-text">
+            <span class="mp-name" [title]="file.name">{{ file.name }}</span>
+            <span class="mp-size num">{{ formatSize(file.size) }}</span>
+          </div>
+        </div>
+        <div class="mp-actions">
+          <label class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" [for]="inputId" title="تغيير"><i class="pi pi-refresh"></i></label>
+          <button type="button" class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm mp-remove" (click)="clearFile()" title="إزالة"><i class="pi pi-trash"></i></button>
+        </div>
+      </div>
+    </div>
+  } @else if (existingForKind) {
+    <div class="mp-preview">
+      <div class="mp-frame">
+        @if (kind === 'image') {
+          <img [src]="existingForKind" alt="الصورة الحالية">
+        } @else {
+          <video [src]="existingForKind" controls preload="metadata"></video>
+        }
+        <span class="ds-badge ds-badge--glass mp-tag">الحالي</span>
+      </div>
+      <div class="mp-bar">
+        <span class="mp-size">{{ kind === 'image' ? 'الصورة المحفوظة' : 'الفيديو المحفوظ' }}</span>
+        <label class="ds-btn ds-btn--sm" [for]="inputId"><i class="pi pi-refresh"></i> استبدال</label>
+      </div>
+    </div>
+  } @else {
+    <label class="mp-drop" [for]="inputId" [class.is-dragging]="dragging" [class.is-invalid]="showRequired"
+      (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+      <span class="mp-drop-ic">
+        <i class="pi pi-cloud-upload"></i>
+      </span>
+      <span class="mp-drop-title">
+        اسحب {{ kind === 'image' ? 'الصورة' : 'الفيديو' }} هنا أو <u>تصفّح</u>
+      </span>
+      <span class="mp-drop-hint">{{ limits.label }}</span>
+    </label>
+  }
+
+  <input class="mp-input" type="file" [id]="inputId" [accept]="limits.accept" (change)="onInput($event)">
+
+  @if (willReplaceOther && !file) {
+    <p class="mp-note">
+      <i class="pi pi-info-circle"></i>
+      يوجد {{ kind === 'image' ? 'فيديو' : 'صورة' }} محفوظ، وسيُستبدل عند رفع {{ kind === 'image' ? 'صورة' : 'فيديو' }}.
+    </p>
+  }
+
+  @if (fileError) {
+    <p class="ds-error" role="alert"><i class="pi pi-exclamation-circle"></i> {{ fileError }}</p>
+  } @else if (showRequired && !file && !existingImage && !existingVideo) {
+    <p class="ds-error" role="alert"><i class="pi pi-exclamation-circle"></i> أضف صورة أو فيديو</p>
+  }
+</div>

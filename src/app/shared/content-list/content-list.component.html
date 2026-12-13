@@ -1,0 +1,152 @@
+<!-- Toolbar -->
+<div class="ds-toolbar">
+  <div class="ds-toolbar__search ds-input-icon">
+    <i class="pi pi-search"></i>
+    <input class="ds-input" type="search" [value]="query" (input)="onSearch($event)"
+      [placeholder]="'ابحث في ال' + plural + '…'" aria-label="بحث">
+  </div>
+
+  <div class="ds-segment" role="group" aria-label="تصفية">
+    <button type="button" [class.is-active]="filter === 'all'" (click)="filter = 'all'">الكل <span class="cl-count num">{{ items.length }}</span></button>
+    <button type="button" [class.is-active]="filter === 'image'" (click)="filter = 'image'"><i class="pi pi-image"></i> صور</button>
+    <button type="button" [class.is-active]="filter === 'video'" (click)="filter = 'video'"><i class="pi pi-video"></i> فيديو <span class="cl-count num">{{ videoCount }}</span></button>
+  </div>
+
+  <div class="ds-toolbar__end">
+    <div class="ds-segment" role="group" aria-label="طريقة العرض">
+      <button type="button" [class.is-active]="view === 'grid'" (click)="setView('grid')" title="شبكة" aria-label="عرض شبكي"><i class="pi pi-th-large"></i></button>
+      <button type="button" [class.is-active]="view === 'list'" (click)="setView('list')" title="قائمة" aria-label="عرض قائمة"><i class="pi pi-list"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading -->
+@if (loading) {
+  <div class="ds-grid ds-grid--cards">
+    @for (s of skeletons; track $index) {
+      <div class="ds-card cl-sk">
+        <span class="ds-skeleton cl-sk-media"></span>
+        <div class="cl-sk-body">
+          <span class="ds-skeleton" style="height: 14px; width: 65%"></span>
+          <span class="ds-skeleton" style="height: 11px; width: 40%"></span>
+          <span class="ds-skeleton" style="height: 11px; width: 90%"></span>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<!-- Empty: nothing at all -->
+@else if (!items.length) {
+  <div class="ds-card">
+    <app-empty-state [icon]="icon" [tone]="tone" [title]="'لا توجد ' + plural + ' بعد'"
+      [text]="'ابدأ بإضافة أول ' + noun + '، وسيظهر هنا مع صورته أو الفيديو الخاص به.'">
+      <a class="ds-btn ds-btn--primary" [routerLink]="addLink"><i class="pi pi-plus"></i> إضافة {{ noun }}</a>
+    </app-empty-state>
+  </div>
+}
+
+<!-- Empty: filtered out -->
+@else if (!filtered.length) {
+  <div class="ds-card">
+    <app-empty-state icon="pi pi-search" tone="projects" title="لا توجد نتائج"
+      text="جرّب كلمة بحث أخرى أو أزل التصفية.">
+      <button type="button" class="ds-btn ds-btn--sm" (click)="clearFilters()">مسح البحث والتصفية</button>
+    </app-empty-state>
+  </div>
+}
+
+<!-- Grid -->
+@else if (view === 'grid') {
+  <div class="ds-grid ds-grid--cards">
+    @for (item of filtered; track item.id; let i = $index) {
+      <article class="ds-card ds-card--hover ds-media-card" [style.animation-delay.ms]="i * 30">
+        <a class="ds-media-card__media" [routerLink]="[editBase, item.id]" [attr.aria-label]="'تعديل ' + item.title">
+          @if (item.video) {
+            <video [src]="item.video" preload="metadata" muted></video>
+            <span class="ds-media-card__play"><i class="pi pi-play"></i></span>
+          } @else if (item.image) {
+            <img [src]="item.image" [alt]="item.title" loading="lazy">
+          } @else {
+            <i class="pi pi-image"></i>
+          }
+          <span class="ds-media-card__badges">
+            @if (item.video) {
+              <span class="ds-badge ds-badge--glass"><i class="pi pi-video"></i> فيديو</span>
+            } @else {
+              <span class="ds-badge ds-badge--glass"><i class="pi pi-image"></i> صورة</span>
+            }
+          </span>
+        </a>
+
+        <div class="ds-media-card__body">
+          @if (item.date) {
+            <div class="ds-media-card__meta"><i class="pi pi-calendar"></i> {{ formatDate(item.date) }}</div>
+          }
+          <h3 class="ds-media-card__title" [title]="item.title">{{ item.title }}</h3>
+          <p class="ds-media-card__en" [title]="item.enTitle">{{ item.enTitle }}</p>
+          <p class="ds-media-card__desc">{{ item.description }}</p>
+        </div>
+
+        <div class="ds-media-card__foot">
+          <a class="ds-btn ds-btn--sm" [routerLink]="[editBase, item.id]"><i class="pi pi-pencil"></i> تعديل</a>
+          <button type="button" class="ds-btn ds-btn--sm ds-btn--danger ds-btn--icon" (click)="remove.emit(item)"
+            title="حذف" [attr.aria-label]="'حذف ' + item.title">
+            <i class="pi pi-trash"></i>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+}
+
+<!-- List -->
+@else {
+  <div class="ds-card cl-table-wrap">
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>العنوان</th>
+          <th class="cl-hide-sm">النوع</th>
+          @if (hasDate) { <th class="cl-hide-sm">التاريخ</th> }
+          <th class="cl-actions-col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of filtered; track item.id) {
+          <tr>
+            <td>
+              <div class="cl-row">
+                <span class="ds-thumb">
+                  @if (item.video) {
+                    <video [src]="item.video" preload="metadata" muted></video>
+                    <span class="ds-thumb__play"><i class="pi pi-play"></i></span>
+                  } @else if (item.image) {
+                    <img [src]="item.image" alt="" loading="lazy">
+                  } @else {
+                    <i class="pi pi-image"></i>
+                  }
+                </span>
+                <div class="cl-row-text">
+                  <a class="cl-row-title" [routerLink]="[editBase, item.id]">{{ item.title }}</a>
+                  <span class="cl-row-sub">{{ item.enTitle }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="cl-hide-sm">
+              @if (item.video) { <span class="ds-badge ds-badge--violet"><i class="pi pi-video"></i> فيديو</span> }
+              @else { <span class="ds-badge ds-badge--brand"><i class="pi pi-image"></i> صورة</span> }
+            </td>
+            @if (hasDate) { <td class="cl-hide-sm cl-muted num">{{ formatDate(item.date) }}</td> }
+            <td>
+              <div class="cl-row-actions">
+                <a class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" [routerLink]="[editBase, item.id]" title="تعديل"><i class="pi pi-pencil"></i></a>
+                <button type="button" class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm cl-del" (click)="remove.emit(item)" title="حذف"><i class="pi pi-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

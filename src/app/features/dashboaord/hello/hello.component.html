@@ -1,51 +1,150 @@
-<div class="home mt-4">
+<div class="ds-page home">
 
-    <!-- WELCOME -->
-    <div class="welcome-card">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-date"><i class="pi pi-calendar"></i> {{ today }}</span>
+      <h1>{{ greeting }} 👋</h1>
+      <p>هذا ملخص سريع لمحتوى موقع مدائن العقارية. ابدأ من الإجراءات السريعة أو تابع آخر التحديثات.</p>
+      <div class="hero-actions">
+        <a class="ds-btn hero-btn-primary" routerLink="/dashboard/add_project"><i class="pi pi-plus"></i> مشروع جديد</a>
+        <a class="ds-btn hero-btn-ghost" routerLink="/dashboard/add_new"><i class="pi pi-megaphone"></i> نشر خبر</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/logo-white.png" alt="">
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="ds-grid ds-grid--stats">
+    @if (loading) {
+      @for (s of [1, 2, 3, 4]; track s) {
+        <div class="ds-card ds-stat">
+          <div class="ds-stat__top">
+            <span class="ds-skeleton" style="height: 13px; width: 70px"></span>
+            <span class="ds-skeleton" style="height: 40px; width: 40px; border-radius: 10px"></span>
+          </div>
+          <span class="ds-skeleton" style="height: 30px; width: 60px"></span>
+          <span class="ds-skeleton" style="height: 11px; width: 100px"></span>
+        </div>
+      }
+    } @else {
+      @for (s of stats; track s.label; let i = $index) {
+        <a class="ds-card ds-card--hover ds-stat animate-in" [routerLink]="s.link" [style.animation-delay.ms]="i * 50">
+          <div class="ds-stat__top">
+            <p class="ds-stat__label">{{ s.label }}</p>
+            <span class="ds-tile ds-tile--{{ s.tone }}"><i [class]="s.icon"></i></span>
+          </div>
+          <div class="ds-stat__value">{{ s.value }}</div>
+          <div class="ds-stat__foot">
+            <span>{{ s.hint }}</span>
+            <i class="pi pi-arrow-left"></i>
+          </div>
+        </a>
+      }
+    }
+  </section>
+
+  <!-- ============ PANELS ============ -->
+  <section class="ds-grid ds-grid--2 panels">
+
+    <!-- Latest projects -->
+    <div class="ds-card">
+      <div class="ds-card__head">
         <div>
-            <h2>مرحباً 👋</h2>
-            <p>لوحة التحكم الخاصة بك جاهزة للإدارة</p>
+          <h2 class="ds-card__title"><span class="ds-tile ds-tile--sm ds-tile--projects"><i class="pi pi-building"></i></span> أحدث المشاريع</h2>
         </div>
-        <img src="assets/logo-white.png" alt="">
+        <a class="ds-btn ds-btn--ghost ds-btn--sm" routerLink="/dashboard/show_projects">عرض الكل <i class="pi pi-arrow-left"></i></a>
+      </div>
+
+      @if (loading) {
+        <div class="panel-list">
+          @for (s of [1, 2, 3, 4]; track s) {
+            <div class="panel-row"><span class="ds-skeleton" style="height: 36px; width: 100%"></span></div>
+          }
+        </div>
+      } @else if (!latestProjects.length) {
+        <app-empty-state icon="pi pi-building" tone="projects" title="لا توجد مشاريع" text="أضف أول مشروع ليظهر هنا.">
+          <a class="ds-btn ds-btn--sm" routerLink="/dashboard/add_project">إضافة مشروع</a>
+        </app-empty-state>
+      } @else {
+        <div class="panel-list">
+          @for (p of latestProjects; track p.id) {
+            <a class="panel-row" [routerLink]="['/dashboard/project_detils', p.id]">
+              <div class="panel-main">
+                <span class="panel-title">{{ p.arTitle }}</span>
+                <span class="panel-sub"><i class="pi pi-map-marker"></i> {{ p.arLocationName || '—' }}</span>
+              </div>
+              <div class="panel-meta">
+                <span class="panel-units num" title="الوحدات"><i class="pi pi-home"></i> {{ p.unitsCount ?? 0 }}</span>
+                <span class="ds-badge ds-badge--dot" [class.ds-badge--success]="isReady(p)" [class.ds-badge--warning]="!isReady(p)">
+                  {{ p.projectStatusArName || 'غير محدد' }}
+                </span>
+              </div>
+            </a>
+          }
+        </div>
+      }
     </div>
 
-    <!-- STATS -->
-    <div class="stats">
-        <div class="stat-card"  routerLink="/dashboard/show_projects">
-            <i class="pi pi-briefcase"></i>
-            <h3>{{projects.length}}</h3>
-            <span>مشروع</span>
-        </div>
+    <!-- Latest news -->
+    <div class="ds-card">
+      <div class="ds-card__head">
+        <h2 class="ds-card__title"><span class="ds-tile ds-tile--sm ds-tile--news"><i class="pi pi-megaphone"></i></span> آخر الأخبار</h2>
+        <a class="ds-btn ds-btn--ghost ds-btn--sm" routerLink="/dashboard/show_news">عرض الكل <i class="pi pi-arrow-left"></i></a>
+      </div>
 
-        <div class="stat-card"  routerLink="/dashboard/show_services">
-            <i class="pi pi-cog"></i>
-            <h3>{{services.length}}</h3>
-            <span>خدمة</span>
+      @if (loading) {
+        <div class="panel-list">
+          @for (s of [1, 2, 3, 4]; track s) {
+            <div class="panel-row"><span class="ds-skeleton" style="height: 44px; width: 100%"></span></div>
+          }
         </div>
-
-        <div class="stat-card" routerLink="/dashboard/show_news">
-            <i class="pi pi-megaphone"></i>
-            <h3>{{news.length}}</h3>
-            <span>خبر</span>
+      } @else if (!latestNews.length) {
+        <app-empty-state icon="pi pi-megaphone" tone="news" title="لا توجد أخبار" text="انشر أول خبر ليظهر هنا.">
+          <a class="ds-btn ds-btn--sm" routerLink="/dashboard/add_new">إضافة خبر</a>
+        </app-empty-state>
+      } @else {
+        <div class="panel-list">
+          @for (n of latestNews; track n.id) {
+            <a class="panel-row" [routerLink]="['/dashboard/edit_new', n.id]">
+              <span class="ds-thumb">
+                @if (n.videoPath) {
+                  <video [src]="mediaUrl(n.videoPath)" preload="metadata" muted></video>
+                  <span class="ds-thumb__play"><i class="pi pi-play"></i></span>
+                } @else if (n.imagePaths.length) {
+                  <img [src]="mediaUrl(n.imagePaths[0])" alt="" loading="lazy">
+                } @else {
+                  <i class="pi pi-image"></i>
+                }
+              </span>
+              <div class="panel-main">
+                <span class="panel-title">{{ n.arTitle }}</span>
+                <span class="panel-sub">{{ n.enTitle }}</span>
+              </div>
+              <span class="panel-date num">{{ formatDate(n.date) }}</span>
+            </a>
+          }
         </div>
+      }
     </div>
+  </section>
 
-    <!-- QUICK ACTIONS -->
-    <div class="actions">
-        <a routerLink="/dashboard/add_project">
-            <i class="pi pi-plus"></i>
-            إضافة مشروع
+  <!-- ============ QUICK ACTIONS ============ -->
+  <section>
+    <h2 class="section-title">إجراءات سريعة</h2>
+    <div class="quick-grid">
+      @for (a of quickActions; track a.link) {
+        <a class="ds-card ds-card--hover quick" [routerLink]="a.link">
+          <span class="ds-tile ds-tile--{{ a.tone }}"><i [class]="a.icon"></i></span>
+          <span class="quick-text">
+            <strong>{{ a.label }}</strong>
+            <span>{{ a.sub }}</span>
+          </span>
+          <i class="pi pi-arrow-left quick-arrow"></i>
         </a>
-        <a routerLink="/dashboard/add_service">
-            <i class="pi pi-plus"></i>
-            إضافة خدمة
-        </a>
-        <a routerLink="/dashboard/add_new">
-            <i class="pi pi-plus"></i>
-            إضافة خبر
-        </a>
+      }
     </div>
-
+  </section>
 </div>
-
-<router-outlet></router-outlet>

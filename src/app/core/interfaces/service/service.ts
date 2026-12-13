@@ -4,7 +4,6 @@ export interface Service {
   arDescription: string;
   enTitle: string;
   enDescription: string;
-  videoPath?: null;
+  videoPath?: string | null;
   imagePaths: string[];
 }
-

@@ -10,6 +10,7 @@ import { AuthService } from '../../core/services/AUth/auth.service';
   styleUrl: './login.component.css'
 })
 export class LoginComponent implements OnInit{
+  readonly year = new Date().getFullYear();
 
   constructor(private _authService:AuthService , private router:Router){
   }
