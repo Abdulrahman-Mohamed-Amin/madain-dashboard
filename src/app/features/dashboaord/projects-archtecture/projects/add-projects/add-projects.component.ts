@@ -28,6 +28,7 @@ export class AddProjectsComponent implements OnInit {
   imageFiles: File[] = [];
   interfaceImageFile: File | null = null;
   proposalFile: File | null = null;
+  SalesLicense: File | null = null;
 
   uploadedFiles: any[] = [];
   imgs: any[] = []
@@ -96,6 +97,14 @@ export class AddProjectsComponent implements OnInit {
     if (this.interfaceImageFile instanceof File) {
       formData.append('interfaceImageFile', this.interfaceImageFile);
     }
+
+    if (this.interfaceImageFile instanceof File) {
+      formData.append('salesLicenseFile', this.interfaceImageFile);
+    }
+    if (this.SalesLicense instanceof File) {
+      formData.append('salesLicenseFile', this.SalesLicense);
+    }
+
     if (this.proposalFile instanceof File) {
       formData.append('proposalFile', this.proposalFile);
     }
@@ -180,6 +189,10 @@ export class AddProjectsComponent implements OnInit {
   onInterfaceImageChange(e: Event) {
     const input = e.target as HTMLInputElement;
     this.interfaceImageFile = input.files?.[0] ?? null;
+  }
+  onSalesLicenseChange(e: Event) {
+    const input = e.target as HTMLInputElement;
+    this.SalesLicense = input.files?.[0] ?? null;
   }
 
   onProposalFileChange(e: Event) {

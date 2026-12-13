@@ -243,6 +243,16 @@
                         (change)="onInterfaceImageChange($event)" [class.invalid]="(submitted && addForm.get('interfaceImageFile')?.invalid)">
                 </div>
             </div>
+            <!-- ========================= رخصة البيع  ======================= -->
+
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="name" class="form-label">رخصة البيع للمشروع <span
+                            class="requierd">ان وجد *</span></label>
+                    <input type="file" accept="image/*" class="form-control" 
+                        (change)="onInterfaceImageChange($event)" >
+                </div>
+            </div>
 
             <!-- ========================= الملف التعريفي  المشروع ======================= -->
 

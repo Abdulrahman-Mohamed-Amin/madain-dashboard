@@ -36,6 +36,7 @@ projectStatusEnName: string
 
   interfaceImageFile: string;
   interfaceImagePath: string;
+  salesLicensePath: string;
 
   proposalFile: string;
   proposalFilePath: string;

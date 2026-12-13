@@ -1,29 +1,58 @@
-<div class="image-manager p-5">
+<section class="ptn-page">
 
-    <!-- Upload Section -->
-    <form class="upload-box" [formGroup]="addForm" (ngSubmit)="add()">
-        <label class="">
-            <input type="file" (change)="onImgChange($event)" accept="image/*" formControlName="img">
-       
+    <!-- Upload dropzone -->
+    <form class="ptn-upload" [formGroup]="addForm" (ngSubmit)="add()">
+        <label class="dropzone" [class.dragging]="isDragging" [class.has-file]="previewUrl"
+            (drop)="onDrop($event)" (dragover)="onDragOver($event)" (dragleave)="onDragLeave()">
+
+            <input type="file" (change)="onImgChange($event)" accept="image/*" formControlName="img" hidden>
+
+            @if (previewUrl) {
+                <img class="dz-preview" [src]="previewUrl" alt="preview">
+            } @else {
+                <div class="dz-icon">＋</div>
+                <div class="dz-text">
+                    <h3>اضغط لاختيار صورة أو اسحبها هنا</h3>
+                    <p>PNG, JPG حتى 5MB</p>
+                </div>
+            }
         </label>
 
-        <button type="submit">send</button>
+        <button class="btn-primary" type="submit" [disabled]="!img || uploading">
+            @if (uploading) {
+                <span class="spinner"></span> جاري الرفع...
+            } @else {
+                <span class="plus">＋</span> إضافة الصورة
+            }
+        </button>
     </form>
 
     <!-- Images Grid -->
-    <div class="images-grid">
-
-        @for(img of imgs ; track $index){
-        <div class="image-card">
-            <img [src]="url + img.imagePath" alt="image">
-
-            <button class="delete-btn" (click)="deleteImage(img.id)">
-                ✕
-            </button>
-
+    @if (loading) {
+        <div class="ptn-empty">
+            <div class="box">⏳</div>
+            <div class="title">جاري تحميل الصور...</div>
         </div>
-        }
+    } @else if (!imgs.length) {
+        <div class="ptn-empty">
+            <div class="box">🖼</div>
+            <div class="title">لا توجد صور بعد</div>
+            <p>ابدأ بإضافة أول شعار لشريك النجاح من الأعلى</p>
+        </div>
+    } @else {
+        <div class="ptn-grid">
+            @for (img of imgs; track img.id) {
+                <div class="ptn-card">
+                    <img [src]="url + img.imagePath" alt="partner logo">
 
-    </div>
+                    <div class="ptn-overlay">
+                        <button class="del-btn" type="button" (click)="deleteImage(img.id, $index)" title="حذف الصورة">
+                            🗑
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 
-</div>
+</section>

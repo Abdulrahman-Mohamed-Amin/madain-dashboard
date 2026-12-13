@@ -152,7 +152,7 @@ export class EditProjectsComponent implements OnInit {
     }
 
     if (this.SalesFile instanceof File) {
-      formData.append('salesLicensePath', this.SalesFile);
+      formData.append('SalesLicenseFile', this.SalesFile);
     }
 
     if (this.proposalFile instanceof File) {
